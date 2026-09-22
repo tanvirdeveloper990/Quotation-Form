@@ -1,0 +1,138 @@
+:root {
+    /* ---- Core palette (healthcare-trust teal + warm human accent) ---- */
+    --color-primary: #0E7C86;
+    /* deep clinical teal */
+    --color-primary-dark: #0A5E66;
+    /* hover / pressed */
+    --color-primary-light: #E4F3F4;
+    /* tint for hover backgrounds */
+    --color-accent: #0E7C86;
+    /* warm amber — "care" / human warmth */
+    --color-accent-dark: #0A5E66;
+
+    --color-ink: #16232A;
+    /* near-black body text */
+    --color-ink-soft: #4B5D63;
+    /* secondary text */
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F6FAFA;
+    --color-border: #E4ECED;
+
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --header-h: 6.5rem;
+    --header-h-mobile: 5.5rem;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-bg);
+}
+
+h1,
+.font-display,
+nav a,
+.brand-name {
+    font-family: var(--font-display);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ---- Marquee: JS-driven, DOM-recycled (no native <marquee>) ---- */
+.marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.marquee-item {
+    white-space: nowrap;
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        transform: none !important;
+    }
+}
+
+/* ---- Nav underline micro-interaction ---- */
+.nav-link {
+    position: relative;
+    color: var(--color-ink);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.chev {
+    transition: transform .2s ease;
+}
+
+.group:hover .chev {
+    transform: rotate(180deg);
+}
+
+/* ---- Product mega-panel ---- */
+.product-panel {
+    box-shadow: 0 16px 40px -12px rgba(14, 124, 134, 0.25);
+}
+
+.product-card {
+    border: 1px solid var(--color-border);
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.product-card:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.icon-chip {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.product-card:hover .icon-chip {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* */
+/* Swiper custom pagination color matching your theme */
+    .reviewSwiper .swiper-pagination-bullet-active {
+        background-color: var(--color-accent, #f97316) !important;
+        width: 20px;
+        border-radius: 6px;
+    }
